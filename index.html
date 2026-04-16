@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 Body Parts — ¡Clase de Inglés!</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --pink:#FF6B9D;--orange:#FF8C42;--yellow:#FFD166;--green:#06D6A0;
+  --blue:#118AB2;--purple:#9B5DE5;--red:#EF476F;--teal:#00C9B1;
+  --bg:#FFF8F0;--white:#FFFFFF;--dark:#1A1A2E;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;color:var(--dark)}
+
+/* CONFETTI background pattern */
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:radial-gradient(circle at 10% 20%,rgba(255,107,157,.08) 0%,transparent 50%),
+  radial-gradient(circle at 90% 80%,rgba(155,93,229,.08) 0%,transparent 50%),
+  radial-gradient(circle at 50% 50%,rgba(6,214,160,.06) 0%,transparent 60%);
+  pointer-events:none;z-index:0}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(135deg,#FF6B9D,#9B5DE5);padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;
+  box-shadow:0 4px 20px rgba(155,93,229,.4)}
+.logo{font-family:'Fredoka One',cursive;font-size:1.3rem;color:white;text-shadow:2px 2px 4px rgba(0,0,0,.2)}
+.logo span{color:var(--yellow)}
+.timer-box{background:white;color:var(--purple);font-family:'Fredoka One',cursive;font-size:1.1rem;
+  padding:6px 16px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+
+/* PROGRESS */
+.pbar{height:8px;background:rgba(255,255,255,.3)}
+.pfil{height:100%;background:linear-gradient(90deg,var(--yellow),var(--orange));transition:width .5s;border-radius:0 4px 4px 0}
+
+/* STEPS */
+.steps{background:linear-gradient(135deg,#9B5DE5,#118AB2);padding:8px 10px;
+  display:flex;justify-content:center;gap:3px;flex-wrap:wrap;border-bottom:3px solid var(--yellow)}
+.st{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:2px 4px;
+  border-radius:8px;transition:background .2s}
+.st:hover{background:rgba(255,255,255,.15)}
+.sdot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .25s}
+.sdot.done{background:var(--yellow)}
+.sdot.active{background:white;transform:scale(1.6);box-shadow:0 0 8px white}
+.slbl{font-size:.55rem;font-weight:800;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.st:has(.sdot.active) .slbl{color:white}
+
+/* LAYOUT */
+.wrap{max-width:860px;margin:0 auto;padding:20px 14px 100px;position:relative;z-index:1}
+.sec{display:none;animation:pop .4s cubic-bezier(.34,1.56,.64,1)}
+.sec.active{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+
+/* ── COVER ── */
+.cov{background:linear-gradient(135deg,#FF6B9D,#FF8C42,#FFD166);border-radius:24px;padding:40px 28px;
+  text-align:center;color:white;box-shadow:0 20px 60px rgba(255,107,157,.4);position:relative;overflow:hidden}
+.cov::before{content:'🎉';position:absolute;font-size:8rem;top:-20px;right:-15px;opacity:.15;transform:rotate(20deg)}
+.cov::after{content:'⭐';position:absolute;font-size:6rem;bottom:-10px;left:-10px;opacity:.15;transform:rotate(-15deg)}
+.cov-emoji{font-size:4rem;margin-bottom:8px;display:block;animation:bounce 1.5s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.cov-title{font-family:'Fredoka One',cursive;font-size:2.8rem;text-shadow:2px 3px 6px rgba(0,0,0,.15);margin-bottom:8px}
+.cov-sub{font-size:1.1rem;font-weight:700;opacity:.9;margin-bottom:20px;line-height:1.6}
+.cov-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.cbadge{background:rgba(255,255,255,.25);backdrop-filter:blur(4px);padding:7px 16px;border-radius:20px;
+  font-weight:800;font-size:.85rem}
+.cov-agenda{background:white;border-radius:16px;padding:20px;text-align:left;color:var(--dark);max-width:480px;margin:0 auto}
+.cov-agenda h3{font-family:'Fredoka One',cursive;color:var(--purple);font-size:1.1rem;margin-bottom:12px;text-align:center}
+.ag-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px dashed #eee;font-weight:700;font-size:.9rem}
+.ag-row:last-child{border-bottom:none}
+.ag-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0}
+.ag-time{margin-left:auto;font-size:.75rem;color:#aaa;font-weight:800}
+
+/* ── CARD ── */
+.card{background:white;border-radius:20px;padding:24px;margin-bottom:16px;
+  box-shadow:0 6px 25px rgba(0,0,0,.08);border:2px solid rgba(255,255,255,.8)}
+
+/* ── SECTION HEADER ── */
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sh-ico{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.sh-meta{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#aaa;margin-bottom:3px}
+.sh-title{font-family:'Fredoka One',cursive;font-size:1.8rem;line-height:1.15}
+
+/* ── INFO BOXES ── */
+.info{border-radius:14px;padding:14px 17px;margin:12px 0;font-size:.94rem;line-height:1.8;font-weight:600;border-left:4px solid}
+.ib-pink{background:#FFF0F5;border-color:var(--pink);color:#7D1F44}
+.ib-blue{background:#EFF8FF;border-color:var(--blue);color:#0A3D5C}
+.ib-green{background:#F0FFF8;border-color:var(--green);color:#0A4D37}
+.ib-purple{background:#F5F0FF;border-color:var(--purple);color:#3D1A6E}
+.ib-orange{background:#FFF5EF;border-color:var(--orange);color:#7D3A0A}
+.ib-yellow{background:#FFFBEE;border-color:var(--yellow);color:#7D5A00}
+
+/* ── BODY DIAGRAM ── */
+.body-wrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.body-diagram{flex:0 0 auto;position:relative;width:220px;margin:0 auto}
+.body-svg{width:220px;height:420px}
+.part-btn{cursor:pointer;transition:all .2s;filter:drop-shadow(0 0 0 transparent)}
+.part-btn:hover{filter:drop-shadow(0 0 6px rgba(155,93,229,.6))}
+.part-btn.active{filter:drop-shadow(0 0 8px rgba(255,107,157,.8))}
+.part-label{position:absolute;background:var(--purple);color:white;font-family:'Fredoka One',cursive;
+  font-size:.8rem;padding:4px 10px;border-radius:20px;pointer-events:none;opacity:0;
+  transition:all .3s;white-space:nowrap;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.part-label.show{opacity:1}
+
+/* vocab grid */
+.vocab-side{flex:1;min-width:240px}
+.vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+@media(max-width:500px){.vocab-grid{grid-template-columns:1fr}}
+.vcard{background:linear-gradient(135deg,#F5F0FF,#EFF8FF);border-radius:12px;padding:10px 12px;
+  cursor:pointer;border:2px solid #E0D5FF;transition:all .2s;display:flex;align-items:center;gap:8px}
+.vcard:hover{transform:translateY(-2px);border-color:var(--purple);box-shadow:0 6px 18px rgba(155,93,229,.2)}
+.vcard:active{transform:scale(.96)}
+.vcard.playing{border-color:var(--pink);background:linear-gradient(135deg,#FFF0F5,#F5F0FF);
+  box-shadow:0 0 0 3px rgba(255,107,157,.3)}
+.vcard-en{font-family:'Fredoka One',cursive;color:var(--purple);font-size:1rem}
+.vcard-es{font-size:.78rem;color:#666;font-weight:700}
+.vcard-spk{font-size:.8rem;margin-left:auto;opacity:.5}
+.v-ico{font-size:1.3rem;width:28px;text-align:center;flex-shrink:0}
+
+/* ── GAMES GENERIC ── */
+.game-header{background:linear-gradient(135deg,var(--purple),var(--blue));border-radius:16px;
+  padding:16px 20px;text-align:center;color:white;margin-bottom:18px}
+.game-title{font-family:'Fredoka One',cursive;font-size:1.6rem;margin-bottom:4px}
+.game-sub{font-size:.9rem;opacity:.9;font-weight:700}
+.game-score{background:rgba(255,255,255,.2);display:inline-block;padding:5px 16px;
+  border-radius:20px;font-family:'Fredoka One',cursive;font-size:1rem;margin-top:8px}
+
+/* ── GAME 1: SIMON SAYS ── */
+.simon-body{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:520px;margin:0 auto}
+.simon-btn{background:linear-gradient(135deg,#F5F0FF,#EFF8FF);border:3px solid #E0D5FF;
+  border-radius:16px;padding:16px 10px;text-align:center;cursor:pointer;font-family:'Fredoka One',cursive;
+  font-size:1rem;color:var(--purple);transition:all .2s;user-select:none}
+.simon-btn:hover{transform:translateY(-3px);border-color:var(--purple);box-shadow:0 8px 20px rgba(155,93,229,.2)}
+.simon-btn:active{transform:scale(.95)}
+.simon-btn.correct{background:linear-gradient(135deg,#DFFFEF,#B2FFD9);border-color:var(--green);color:var(--green);animation:correctBounce .4s}
+.simon-btn.wrong{background:linear-gradient(135deg,#FFE8EE,#FFB3C6);border-color:var(--red);color:var(--red);animation:shake .3s}
+.simon-btn.highlight{background:linear-gradient(135deg,#FFD166,#FF8C42);border-color:var(--orange);color:white;transform:scale(1.08)}
+@keyframes correctBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.simon-prompt{background:linear-gradient(135deg,var(--orange),var(--yellow));border-radius:16px;
+  padding:18px;text-align:center;margin-bottom:16px;color:white}
+.simon-word{font-family:'Fredoka One',cursive;font-size:2.2rem;text-shadow:2px 2px 4px rgba(0,0,0,.15)}
+.simon-es{font-size:.95rem;opacity:.9;font-weight:700;margin-top:4px}
+
+/* ── GAME 2: MEMORY ── */
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:0 auto}
+@media(max-width:480px){.memory-grid{grid-template-columns:repeat(3,1fr)}}
+.mem-card{height:90px;border-radius:14px;cursor:pointer;position:relative;transform-style:preserve-3d;
+  transition:transform .45s cubic-bezier(.175,.885,.32,1.275)}
+.mem-card.flipped{transform:rotateY(180deg)}
+.mem-card.matched{transform:rotateY(180deg);pointer-events:none}
+.mem-card.matched .mem-back{background:linear-gradient(135deg,#DFFFEF,#B2FFD9)!important;border-color:var(--green)!important}
+.mem-face,.mem-back{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;backface-visibility:hidden;border:3px solid}
+.mem-face{background:linear-gradient(135deg,var(--purple),var(--blue));border-color:var(--blue);font-size:2rem}
+.mem-back{background:linear-gradient(135deg,#FFF5EF,#FFF0F5);border-color:var(--orange);
+  font-family:'Fredoka One',cursive;font-size:.95rem;color:var(--dark);text-align:center;
+  padding:6px;transform:rotateY(180deg);flex-direction:column;gap:3px}
+.mem-back .mem-en{color:var(--purple);font-size:1rem}
+.mem-back .mem-es{font-size:.72rem;color:#888;font-weight:700}
+
+/* ── GAME 3: FILL IN THE BLANK ── */
+.sentence-list{display:flex;flex-direction:column;gap:14px}
+.sent-item{background:#F9F5FF;border-radius:14px;padding:16px 18px;border:2px solid #E0D5FF}
+.sent-item.correct{border-color:var(--green);background:#F0FFF8}
+.sent-item.incorrect{border-color:var(--red);background:#FFF0F3}
+.sent-text{font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sent-es{font-size:.85rem;color:#888;font-weight:700;margin-bottom:8px}
+.fill-opts{display:flex;gap:8px;flex-wrap:wrap}
+.fill-opt{background:white;border:2px solid #E0D5FF;border-radius:20px;padding:7px 16px;cursor:pointer;
+  font-family:'Fredoka One',cursive;font-size:.9rem;color:var(--purple);transition:all .18s}
+.fill-opt:hover:not(:disabled){background:var(--purple);color:white;border-color:var(--purple)}
+.fill-opt.correct{background:var(--green)!important;color:white!important;border-color:var(--green)!important}
+.fill-opt.wrong{background:var(--red)!important;color:white!important;border-color:var(--red)!important}
+.fill-opt:disabled{cursor:not-allowed}
+.fill-blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--purple);
+  text-align:center;font-family:'Fredoka One',cursive;color:var(--pink);font-size:1.1rem;padding:0 6px;vertical-align:bottom}
+.fill-fb{font-size:.82rem;font-weight:800;margin-top:6px;display:none}
+.sent-item.correct .fill-fb{display:block;color:var(--green)}
+.sent-item.incorrect .fill-fb{display:block;color:var(--red)}
+
+/* ── GAME 4: UNSCRAMBLE ── */
+.scramble-list{display:flex;flex-direction:column;gap:18px}
+.scr-item{background:#FFF5EF;border-radius:14px;padding:18px;border:2px solid #FFD6B3}
+.scr-item.correct{border-color:var(--green);background:#F0FFF8}
+.scr-item.incorrect{border-color:var(--red);background:#FFF0F3}
+.scr-emoji{font-size:2.5rem;margin-bottom:8px;display:block;text-align:center}
+.scr-hint{text-align:center;font-size:.85rem;color:#888;font-weight:700;margin-bottom:10px}
+.scr-letters{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.scr-tile{width:38px;height:38px;background:linear-gradient(135deg,var(--orange),var(--yellow));
+  color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;transition:all .18s;
+  box-shadow:0 3px 8px rgba(255,140,66,.35);user-select:none}
+.scr-tile:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(255,140,66,.4)}
+.scr-tile:active{transform:scale(.93)}
+.scr-tile.used{opacity:.3;pointer-events:none}
+.scr-answer{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:44px;
+  background:rgba(255,255,255,.6);border-radius:10px;padding:6px;margin-bottom:10px;border:2px dashed #FFD6B3}
+.scr-placed{width:38px;height:38px;background:linear-gradient(135deg,var(--purple),var(--blue));
+  color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;transition:all .18s;box-shadow:0 3px 8px rgba(155,93,229,.35)}
+.scr-placed:hover{transform:translateY(-2px)}
+.scr-controls{display:flex;gap:8px;justify-content:center}
+
+/* ── GAME 5: QUIZ RÁPIDO ── */
+.quiz-wrap{max-width:560px;margin:0 auto}
+.quiz-question{background:linear-gradient(135deg,#F5F0FF,#EFF8FF);border-radius:16px;
+  padding:22px;text-align:center;margin-bottom:16px;border:2px solid #E0D5FF}
+.quiz-q-em{font-size:3rem;margin-bottom:8px}
+.quiz-q-text{font-family:'Fredoka One',cursive;font-size:1.4rem;color:var(--purple);margin-bottom:4px}
+.quiz-q-es{font-size:.88rem;color:#888;font-weight:700}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:400px){.quiz-opts{grid-template-columns:1fr}}
+.quiz-opt{background:white;border:3px solid #E0D5FF;border-radius:14px;padding:14px;cursor:pointer;
+  font-family:'Fredoka One',cursive;font-size:1.05rem;color:var(--dark);text-align:center;
+  transition:all .2s}
+.quiz-opt:hover:not(:disabled){border-color:var(--purple);background:#F5F0FF;transform:translateY(-2px)}
+.quiz-opt.correct{border-color:var(--green)!important;background:linear-gradient(135deg,#DFFFEF,#B2FFD9)!important;color:var(--green)!important;animation:correctBounce .5s}
+.quiz-opt.wrong{border-color:var(--red)!important;background:linear-gradient(135deg,#FFE8EE,#FFB3C6)!important;color:var(--red)!important;animation:shake .3s}
+.quiz-opt:disabled{cursor:not-allowed}
+.quiz-progress{background:#EEE;border-radius:10px;height:10px;margin-bottom:14px;overflow:hidden}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--teal));transition:width .4s;border-radius:10px}
+.quiz-counter{text-align:center;font-weight:800;color:var(--muted);font-size:.9rem;margin-bottom:10px}
+
+/* ── GAME 6: LISTEN & POINT ── */
+.listen-game{text-align:center}
+.listen-word-box{background:linear-gradient(135deg,var(--pink),var(--purple));color:white;
+  border-radius:20px;padding:22px 30px;display:inline-block;margin-bottom:20px;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px rgba(155,93,229,.4)}
+.listen-word-box:hover{transform:scale(1.05);box-shadow:0 12px 32px rgba(155,93,229,.5)}
+.lwb-word{font-family:'Fredoka One',cursive;font-size:2.4rem;text-shadow:2px 2px 4px rgba(0,0,0,.15)}
+.lwb-hint{font-size:.9rem;opacity:.9;font-weight:700;margin-top:4px}
+.listen-body-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:500px;margin:0 auto}
+.lpbtn{background:linear-gradient(135deg,#F5F0FF,#EFF8FF);border:3px solid #E0D5FF;
+  border-radius:14px;padding:14px;text-align:center;cursor:pointer;transition:all .2s;user-select:none}
+.lpbtn:hover{transform:translateY(-3px);border-color:var(--purple)}
+.lpbtn:active{transform:scale(.95)}
+.lpbtn.correct{background:linear-gradient(135deg,#DFFFEF,#B2FFD9);border-color:var(--green);animation:correctBounce .5s}
+.lpbtn.wrong{background:linear-gradient(135deg,#FFE8EE,#FFB3C6);border-color:var(--red);animation:shake .3s}
+.lpbtn .lp-en{font-family:'Fredoka One',cursive;font-size:.95rem;color:var(--purple)}
+.lpbtn .lp-em{font-size:1.5rem;margin-bottom:4px}
+
+/* ── SCORE DISPLAY ── */
+.score-box{border-radius:14px;padding:16px;text-align:center;display:none;margin-top:14px}
+.score-box.show{display:block}
+.score-box.great{background:linear-gradient(135deg,#DFFFEF,#B2FFD9);border:2px solid var(--green)}
+.score-box.ok{background:linear-gradient(135deg,#FFF5EF,#FFE8D6);border:2px solid var(--orange)}
+.score-big{font-family:'Fredoka One',cursive;font-size:3rem;margin:6px 0}
+.score-box.great .score-big{color:var(--green)}.score-box.ok .score-big{color:var(--orange)}
+.score-lbl{font-size:.88rem;font-weight:800;color:#555}
+
+/* ── BUTTONS ── */
+.btn-go{background:linear-gradient(135deg,var(--pink),var(--purple));color:white;border:none;
+  padding:14px 30px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.1rem;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;box-shadow:0 6px 20px rgba(255,107,157,.4)}
+.btn-go:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(255,107,157,.5)}
+.btn-go:active{transform:translateY(0)}
+.btn-sec{background:white;color:#888;border:2px solid #ddd;padding:12px 24px;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:.97rem;cursor:pointer;transition:all .2s}
+.btn-sec:hover{border-color:var(--purple);color:var(--purple)}
+.btn-green{background:linear-gradient(135deg,var(--green),var(--teal));color:white;border:none;
+  padding:12px 26px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;box-shadow:0 6px 18px rgba(6,214,160,.4)}
+.btn-green:hover{transform:translateY(-2px)}
+.btn-orange{background:linear-gradient(135deg,var(--orange),var(--yellow));color:white;border:none;
+  padding:11px 22px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:.95rem;cursor:pointer;
+  transition:transform .18s;box-shadow:0 4px 14px rgba(255,140,66,.4)}
+.btn-orange:hover{transform:translateY(-2px)}
+
+/* NAV */
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:18px;border-top:2px dashed #f0e8ff}
+
+/* COMPLETION */
+.compcard{background:linear-gradient(135deg,#FF6B9D,#FF8C42,#FFD166,#06D6A0,#118AB2,#9B5DE5);
+  background-size:300% 300%;animation:gradAni 4s ease infinite;border-radius:24px;padding:48px 28px;
+  text-align:center;color:white;box-shadow:0 20px 60px rgba(255,107,157,.4)}
+@keyframes gradAni{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.comp-e{font-size:4rem;animation:bounce 1s ease-in-out infinite}
+.comp-t{font-family:'Fredoka One',cursive;font-size:2.4rem;text-shadow:2px 3px 6px rgba(0,0,0,.15);margin:12px 0}
+.comp-p{font-size:1.05rem;opacity:.95;line-height:1.85;font-weight:700}
+.stars-row{display:flex;justify-content:center;gap:8px;margin:14px 0;font-size:2.5rem;
+  animation:bounce 1s ease-in-out infinite}
+
+/* STAR RATING */
+.star-burst{text-align:center;margin:8px 0;font-size:2rem;animation:bounce .8s ease-in-out infinite}
+
+/* FUN FACT */
+.fun-fact{background:linear-gradient(135deg,#FFF8EE,#FFF0F5);border-radius:14px;padding:14px 18px;
+  margin:14px 0;border:2px solid #FFD6B3;font-size:.9rem;line-height:1.8;font-weight:600;color:#555}
+.fun-fact strong{color:var(--purple)}
+
+/* RESPONSIVE */
+@media(max-width:540px){
+  .cov-title{font-size:2.1rem}
+  .memory-grid{grid-template-columns:repeat(3,1fr)}
+  .simon-body{grid-template-columns:repeat(2,1fr)}
+  .card{padding:16px}
+  .sh-title{font-size:1.5rem}
+}
+
+/* TROPHY ANIMATION */
+.trophy-anim{display:inline-block;animation:spinBounce 2s ease-in-out infinite}
+@keyframes spinBounce{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-10deg) scale(1.1)}75%{transform:rotate(10deg) scale(1.1)}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="logo">🧠 Body <span>Parts!</span> 🎉</div>
+  <div class="timer-box" id="clk">⏰ 60:00</div>
+</div>
+<div class="pbar"><div class="pfil" id="pfil" style="width:0%"></div></div>
+<div class="steps" id="stepsRow"></div>
+
+<div class="wrap">
+
+<!-- ══════════════ S0 PORTADA -->
+<div class="sec active" id="s0">
+  <div class="cov">
+    <span class="cov-emoji">🧠</span>
+    <div class="cov-title">¡Las Partes del<br>Cuerpo Humano!</div>
+    <div class="cov-sub">Aprende inglés jugando y divirtiéndote 🎮<br>¡Hoy vas a ser un experto del cuerpo! 💪</div>
+    <div class="cov-badges">
+      <span class="cbadge">⏱ 60 minutos</span>
+      <span class="cbadge">🔰 Básico</span>
+      <span class="cbadge">🎮 6 Juegos</span>
+      <span class="cbadge">🔊 Audio incluido</span>
+    </div>
+    <div class="cov-agenda">
+      <h3>📋 ¿Qué vamos a hacer hoy?</h3>
+      <div class="ag-row"><div class="ag-ico" style="background:#F5F0FF">📚</div><span>Aprendemos las palabras</span><span class="ag-time">~10 min</span></div>
+      <div class="ag-row"><div class="ag-ico" style="background:#FFF0F5">🎮</div><span>Juego 1: ¡Simón Dice! (Simon Says)</span><span class="ag-time">~8 min</span></div>
+      <div class="ag-row"><div class="ag-ico" style="background:#FFF5EF">🃏</div><span>Juego 2: ¡Memoria!</span><span class="ag-time">~8 min</span></div>
+      <div class="ag-row"><div class="ag-ico" style="background:#EFFFEF">✍️</div><span>Juego 3: Completa la oración</span><span class="ag-time">~8 min</span></div>
+      <div class="ag-row"><div class="ag-ico" style="background:#EFFFFF">🔤</div><span>Juego 4: ¡Ordena las letras!</span><span class="ag-time">~8 min</span></div>
+      <div class="ag-row"><div class="ag-ico" style="background:#FFFBEE">🎯</div><span>Juego 5: Quiz Rápido</span><span class="ag-time">~8 min</span></div>
+      <div class="ag-row"><div class="ag-ico" style="background:#F0FFF8">👂</div><span>Juego 6: ¡Escucha y señala!</span><span class="ag-time">~10 min</span></div>
+    </div>
+  </div>
+  <div class="nav"><div></div><button class="btn-go" onclick="go(1)">¡Empecemos la aventura! 🚀</button></div>
+</div>
+
+<!-- ══════════════ S1 VOCABULARIO -->
+<div class="sec" id="s1">
+  <div class="card">
+    <div class="sh">
+      <div class="sh-ico" style="background:linear-gradient(135deg,#F5F0FF,#EDE0FF)">📚</div>
+      <div>
+        <div class="sh-meta">Aprendemos · Paso 1 de 7</div>
+        <div class="sh-title" style="color:var(--purple)">¡Aprende las Palabras!</div>
+      </div>
+    </div>
+
+    <div class="info ib-purple">
+      <strong>👋 ¡Hola, chicos!</strong> Hoy vamos a aprender las partes del cuerpo en inglés. 🧠<br>
+      👆 <strong>Haz clic en cualquier tarjeta para escuchar cómo se pronuncia.</strong> ¡Repite en voz alta!
+    </div>
+
+    <div class="body-wrap">
+      <!-- VOCAB CARDS -->
+      <div class="vocab-side">
+        <div style="font-family:'Fredoka One',cursive;color:var(--pink);font-size:1rem;margin-bottom:8px">🧑 La cabeza · The Head</div>
+        <div class="vocab-grid">
+          <div class="vcard" onclick="spk('head')"><span class="v-ico">👤</span><div><div class="vcard-en">Head</div><div class="vcard-es">Cabeza</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('hair')"><span class="v-ico">💇</span><div><div class="vcard-en">Hair</div><div class="vcard-es">Cabello / Pelo</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('eye')"><span class="v-ico">👁️</span><div><div class="vcard-en">Eyes</div><div class="vcard-es">Ojos</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('ear')"><span class="v-ico">👂</span><div><div class="vcard-en">Ears</div><div class="vcard-es">Orejas</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('nose')"><span class="v-ico">👃</span><div><div class="vcard-en">Nose</div><div class="vcard-es">Nariz</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('mouth')"><span class="v-ico">👄</span><div><div class="vcard-en">Mouth</div><div class="vcard-es">Boca</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('teeth')"><span class="v-ico">🦷</span><div><div class="vcard-en">Teeth</div><div class="vcard-es">Dientes</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('neck')"><span class="v-ico">🧣</span><div><div class="vcard-en">Neck</div><div class="vcard-es">Cuello</div></div><span class="vcard-spk">🔊</span></div>
+        </div>
+        <div style="font-family:'Fredoka One',cursive;color:var(--blue);font-size:1rem;margin:12px 0 8px">💪 El cuerpo · The Body</div>
+        <div class="vocab-grid">
+          <div class="vcard" onclick="spk('shoulder')"><span class="v-ico">🤷</span><div><div class="vcard-en">Shoulder</div><div class="vcard-es">Hombro</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('arm')"><span class="v-ico">💪</span><div><div class="vcard-en">Arm</div><div class="vcard-es">Brazo</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('elbow')"><span class="v-ico">🦾</span><div><div class="vcard-en">Elbow</div><div class="vcard-es">Codo</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('hand')"><span class="v-ico">✋</span><div><div class="vcard-en">Hand</div><div class="vcard-es">Mano</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('finger')"><span class="v-ico">☝️</span><div><div class="vcard-en">Finger</div><div class="vcard-es">Dedo</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('chest')"><span class="v-ico">🫁</span><div><div class="vcard-en">Chest</div><div class="vcard-es">Pecho</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('stomach')"><span class="v-ico">🫃</span><div><div class="vcard-en">Stomach</div><div class="vcard-es">Barriga / Estómago</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('back')"><span class="v-ico">🔙</span><div><div class="vcard-en">Back</div><div class="vcard-es">Espalda</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('leg')"><span class="v-ico">🦵</span><div><div class="vcard-en">Leg</div><div class="vcard-es">Pierna</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('knee')"><span class="v-ico">🦿</span><div><div class="vcard-en">Knee</div><div class="vcard-es">Rodilla</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('foot')"><span class="v-ico">🦶</span><div><div class="vcard-en">Foot</div><div class="vcard-es">Pie</div></div><span class="vcard-spk">🔊</span></div>
+          <div class="vcard" onclick="spk('toe')"><span class="v-ico">👣</span><div><div class="vcard-en">Toe</div><div class="vcard-es">Dedo del pie</div></div><span class="vcard-spk">🔊</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fun-fact">
+      <strong>🌟 ¡Dato divertido!</strong> Las personas tenemos exactamente <strong>206 huesos</strong> en nuestro cuerpo. ¡Y los bebés nacen con más de 300! Los huesos se van fusionando a medida que crecemos. 🦴
+    </div>
+
+    <div class="info ib-green">
+      <strong>✅ ¿Ya escuchaste todas las palabras?</strong> Intenta repetirlas en voz alta antes de pasar al primer juego. ¡Cuantas más veces las repitas, mejor las vas a recordar! 🗣️
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn-sec" onclick="go(0)">← Inicio</button>
+    <button class="btn-go" onclick="go(2)">¡Al Juego 1! 🎮</button>
+  </div>
+</div>
+
+<!-- ══════════════ S2 JUEGO 1: SIMÓN DICE -->
+<div class="sec" id="s2">
+  <div class="card">
+    <div class="game-header" style="background:linear-gradient(135deg,var(--orange),var(--yellow))">
+      <div class="game-title">🎮 Juego 1: ¡Simón Dice!</div>
+      <div class="game-sub">Simon Says — ¡Toca la parte del cuerpo correcta!</div>
+      <div class="game-score" id="simon-score">⭐ Puntos: 0</div>
+    </div>
+
+    <div class="info ib-orange">
+      <strong>📖 ¿Cómo se juega?</strong><br>
+      1️⃣ Lee la palabra en inglés que aparece en el cuadro naranja.<br>
+      2️⃣ Escucha cómo se pronuncia haciendo clic en el cuadro (🔊).<br>
+      3️⃣ Encuentra y haz clic en la tarjeta correcta abajo.<br>
+      4️⃣ ¡Gana puntos por cada respuesta correcta! 🏆<br>
+      5️⃣ Se puede jugar en <strong>¡parejas!</strong> — ¡el que gane más puntos, gana el juego!
+    </div>
+
+    <div class="simon-prompt" id="simon-prompt" onclick="spk(simonCurrent?.en||'')" style="cursor:pointer">
+      <div class="simon-word" id="simon-word">¡Presiona "Empezar"!</div>
+      <div class="simon-es" id="simon-es">👆 Haz clic para escuchar</div>
+    </div>
+
+    <div class="simon-body" id="simon-body"></div>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+      <button class="btn-green" id="simon-start-btn" onclick="simonStart()">▶ ¡Empezar!</button>
+      <button class="btn-orange" onclick="simonReset()">🔄 Reiniciar</button>
+    </div>
+    <div class="score-box" id="simon-final"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-sec" onclick="go(1)">← Vocabulario</button>
+    <button class="btn-go" onclick="go(3)">¡Juego 2! 🃏</button>
+  </div>
+</div>
+
+<!-- ══════════════ S3 JUEGO 2: MEMORIA -->
+<div class="sec" id="s3">
+  <div class="card">
+    <div class="game-header" style="background:linear-gradient(135deg,var(--purple),var(--pink))">
+      <div class="game-title">🃏 Juego 2: ¡Memoria!</div>
+      <div class="game-sub">Memory Game — ¡Encuentra las parejas!</div>
+      <div class="game-score" id="mem-score">⭐ Parejas: 0 / 8</div>
+    </div>
+
+    <div class="info ib-purple">
+      <strong>📖 ¿Cómo se juega?</strong><br>
+      1️⃣ Hay 16 tarjetas boca abajo (8 parejas).<br>
+      2️⃣ Haz clic en dos tarjetas para voltearlas.<br>
+      3️⃣ Si una tiene la palabra en inglés y la otra el emoji + español, ¡son pareja! 🎉<br>
+      4️⃣ Si no coinciden, se vuelven a voltear. ¡A memorizar!<br>
+      5️⃣ Gana quien encuentre más parejas. 🏆
+    </div>
+
+    <div class="memory-grid" id="memGrid"></div>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+      <button class="btn-green" onclick="memInit()">🔄 Nueva partida</button>
+    </div>
+    <div class="score-box" id="mem-final"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-sec" onclick="go(2)">← Juego 1</button>
+    <button class="btn-go" onclick="go(4)">¡Juego 3! ✍️</button>
+  </div>
+</div>
+
+<!-- ══════════════ S4 JUEGO 3: COMPLETA LA ORACIÓN -->
+<div class="sec" id="s4">
+  <div class="card">
+    <div class="game-header" style="background:linear-gradient(135deg,var(--green),var(--teal))">
+      <div class="game-title">✍️ Juego 3: ¡Completa!</div>
+      <div class="game-sub">Fill in the blank — ¡Elige la palabra correcta!</div>
+      <div class="game-score" id="fill-score">⭐ Correctas: 0 / 7</div>
+    </div>
+
+    <div class="info ib-green">
+      <strong>📖 ¿Cómo se juega?</strong><br>
+      Lee cada oración en inglés (con su traducción en español abajo) y elige la palabra correcta en inglés para completarla. ¡Haz clic en la respuesta que creas correcta! ✅
+    </div>
+
+    <div class="sentence-list" id="fillList"></div>
+    <div class="score-box" id="fill-final"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-sec" onclick="go(3)">← Juego 2</button>
+    <button class="btn-go" onclick="go(5)">¡Juego 4! 🔤</button>
+  </div>
+</div>
+
+<!-- ══════════════ S5 JUEGO 4: ORDENA LAS LETRAS -->
+<div class="sec" id="s5">
+  <div class="card">
+    <div class="game-header" style="background:linear-gradient(135deg,var(--orange),var(--red))">
+      <div class="game-title">🔤 Juego 4: ¡Revoltijo!</div>
+      <div class="game-sub">Unscramble — ¡Ordena las letras para formar la palabra!</div>
+      <div class="game-score" id="scr-score">⭐ Resueltas: 0 / 6</div>
+    </div>
+
+    <div class="info ib-orange">
+      <strong>📖 ¿Cómo se juega?</strong><br>
+      Las letras de cada palabra están mezcladas. Haz clic en las letras <strong>naranjas</strong> en el orden correcto para formar la palabra en inglés. Si te equivocas, haz clic en una letra morada para devolverla. ¡Usa el emoji y la pista en español para adivinar! 🔤
+    </div>
+
+    <div class="scramble-list" id="scrList"></div>
+    <div class="score-box" id="scr-final"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-sec" onclick="go(4)">← Juego 3</button>
+    <button class="btn-go" onclick="go(6)">¡Juego 5! 🎯</button>
+  </div>
+</div>
+
+<!-- ══════════════ S6 JUEGO 5: QUIZ RÁPIDO -->
+<div class="sec" id="s6">
+  <div class="card">
+    <div class="game-header" style="background:linear-gradient(135deg,var(--blue),var(--teal))">
+      <div class="game-title">🎯 Juego 5: ¡Quiz Rápido!</div>
+      <div class="game-sub">Fast Quiz — ¡Responde lo más rápido que puedas!</div>
+      <div class="game-score" id="quiz-score">⭐ Puntos: 0</div>
+    </div>
+
+    <div class="info ib-blue">
+      <strong>📖 ¿Cómo se juega?</strong><br>
+      Verás un emoji y una pregunta. Elige entre 4 opciones cuál es la palabra correcta en inglés. ¡10 preguntas en total! Puedes jugar contra tu compañero: 🏆 gana quien acierte más.
+    </div>
+
+    <div class="quiz-wrap" id="quizWrap">
+      <div style="text-align:center;padding:30px">
+        <div style="font-size:3rem">🎯</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--blue);margin:10px 0">¿Listos para el quiz?</div>
+        <button class="btn-go" onclick="quizStart()">▶ ¡Empezar el Quiz!</button>
+      </div>
+    </div>
+    <div class="score-box" id="quiz-final"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-sec" onclick="go(5)">← Juego 4</button>
+    <button class="btn-go" onclick="go(7)">¡Juego 6! 👂</button>
+  </div>
+</div>
+
+<!-- ══════════════ S7 JUEGO 6: ESCUCHA Y SEÑALA -->
+<div class="sec" id="s7">
+  <div class="card">
+    <div class="game-header" style="background:linear-gradient(135deg,var(--pink),var(--orange))">
+      <div class="game-title">👂 Juego 6: ¡Escucha y Señala!</div>
+      <div class="game-sub">Listen & Point — ¡Escucha y elige la respuesta correcta!</div>
+      <div class="game-score" id="lp-score">⭐ Puntos: 0</div>
+    </div>
+
+    <div class="info ib-pink">
+      <strong>📖 ¿Cómo se juega?</strong><br>
+      1️⃣ Haz clic en el cuadro grande de colores para <strong>escuchar la palabra en inglés</strong>. 🔊<br>
+      2️⃣ Elige entre las 6 tarjetas cuál corresponde a la palabra que escuchaste.<br>
+      3️⃣ ¡10 rondas! ¡El que más acierte gana! 🏆<br>
+      <em>💡 No mires el texto, ¡solo escucha!</em>
+    </div>
+
+    <div class="listen-game" id="listenGame">
+      <div style="text-align:center;padding:30px">
+        <div style="font-size:3rem">👂</div>
+        <div style="font-family:'Fredoka One',cursive;font-size:1.5rem;color:var(--pink);margin:10px 0">¿Listos para escuchar?</div>
+        <button class="btn-go" onclick="listenStart()">▶ ¡Empezar!</button>
+      </div>
+    </div>
+    <div class="score-box" id="lp-final"></div>
+  </div>
+  <div class="nav">
+    <button class="btn-sec" onclick="go(6)">← Juego 5</button>
+    <button class="btn-go" onclick="go(8)">¡Ver mi resultado! 🏆</button>
+  </div>
+</div>
+
+<!-- ══════════════ S8 FINAL -->
+<div class="sec" id="s8">
+  <div class="compcard">
+    <div class="comp-e">🎉</div>
+    <div class="stars-row">⭐⭐⭐⭐⭐</div>
+    <div class="comp-t">¡Felicitaciones, Campeones!</div>
+    <div class="comp-p">
+      Hoy aprendieron las partes del cuerpo en inglés 🧠<br>
+      ¡Jugaron, escucharon y se divirtieron aprendiendo! 🎮<br><br>
+      <strong>¿Recuerdas estas palabras?</strong><br>
+      Head 👤 · Eyes 👁️ · Nose 👃 · Mouth 👄 · Ear 👂<br>
+      Arm 💪 · Hand ✋ · Leg 🦵 · Foot 🦶 · Knee 🦿<br><br>
+      <em>💡 Consejo: ¡Practiquen señalando partes de su cuerpo y diciéndolas en inglés todos los días!</em>
+    </div>
+  </div>
+  <div style="margin-top:20px">
+    <div class="card">
+      <div class="sh">
+        <div class="sh-ico" style="background:linear-gradient(135deg,#FFF0F5,#F5F0FF)">📋</div>
+        <div>
+          <div class="sh-meta">Resumen</div>
+          <div class="sh-title" style="color:var(--purple)">¡Todo lo que aprendiste hoy!</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" id="vocabReview"></div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn-sec" onclick="go(7)">← Juego 6</button>
+    <button class="btn-go" onclick="go(0)">🔄 ¡Jugar de nuevo!</button>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ═══════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════
+const VOCAB = [
+  {en:'head',    es:'Cabeza',         em:'👤'},
+  {en:'hair',    es:'Cabello/Pelo',   em:'💇'},
+  {en:'eyes',    es:'Ojos',           em:'👁️'},
+  {en:'ear',     es:'Oreja',          em:'👂'},
+  {en:'nose',    es:'Nariz',          em:'👃'},
+  {en:'mouth',   es:'Boca',           em:'👄'},
+  {en:'teeth',   es:'Dientes',        em:'🦷'},
+  {en:'neck',    es:'Cuello',         em:'🧣'},
+  {en:'shoulder',es:'Hombro',         em:'🤷'},
+  {en:'arm',     es:'Brazo',          em:'💪'},
+  {en:'elbow',   es:'Codo',           em:'🦾'},
+  {en:'hand',    es:'Mano',           em:'✋'},
+  {en:'finger',  es:'Dedo',           em:'☝️'},
+  {en:'chest',   es:'Pecho',          em:'🫁'},
+  {en:'stomach', es:'Barriga',        em:'🫃'},
+  {en:'back',    es:'Espalda',        em:'🔙'},
+  {en:'leg',     es:'Pierna',         em:'🦵'},
+  {en:'knee',    es:'Rodilla',        em:'🦿'},
+  {en:'foot',    es:'Pie',            em:'🦶'},
+  {en:'toe',     es:'Dedo del pie',   em:'👣'}
+];
+
+// ── SPEECH ──
+function spk(word){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang='en-US'; u.rate=0.78; u.pitch=1.05;
+  const vv=window.speechSynthesis.getVoices();
+  const v=vv.find(x=>x.lang==='en-US'&&/female|samantha|karen|victoria/i.test(x.name))||vv.find(x=>x.lang==='en-US')||vv.find(x=>x.lang.startsWith('en'));
+  if(v) u.voice=v;
+  window.speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices();
+
+// ── NAV ──
+const LABELS=['Inicio','Vocabulario','Simón Dice','Memoria','Completa','Revoltijo','Quiz','Escucha','¡Final!'];
+const TOTAL=9; let cur=0;
+function go(n){
+  document.getElementById('s'+cur).classList.remove('active');
+  cur=n; document.getElementById('s'+n).classList.add('active');
+  document.getElementById('pfil').style.width=((n/(TOTAL-1))*100)+'%';
+  buildSteps(); window.scrollTo({top:0,behavior:'smooth'});
+  if(n===3&&!memBuilt) memInit();
+  if(n===4&&!fillBuilt) fillInit();
+  if(n===5&&!scrBuilt) scrInit();
+  if(n===8) vocabReviewInit();
+}
+function buildSteps(){
+  const r=document.getElementById('stepsRow'); r.innerHTML='';
+  for(let i=0;i<TOTAL;i++){
+    const w=document.createElement('div'); w.className='st'; w.onclick=()=>go(i);
+    const d=document.createElement('div'); d.className='sdot'+(i===cur?' active':i<cur?' done':'');
+    const l=document.createElement('div'); l.className='slbl'; l.textContent=LABELS[i];
+    w.appendChild(d); w.appendChild(l); r.appendChild(w);
+  }
+}
+buildSteps();
+
+// ── TIMER ──
+let secs=60*60;
+setInterval(()=>{
+  if(secs>0) secs--;
+  const m=Math.floor(secs/60),s=secs%60;
+  const el=document.getElementById('clk');
+  el.textContent='⏰ '+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  if(secs===0) el.style.background='#ccc';
+},1000);
+
+// ═══════════════════════════════════════════
+// JUEGO 1: SIMÓN DICE
+// ═══════════════════════════════════════════
+const SIMON_POOL = VOCAB.slice(0,14);
+let simonIdx=0, simonPoints=0, simonPlayed=0, simonTotal=10;
+let simonCurrent=null, simonActive=false;
+
+function shuffle(arr){return arr.slice().sort(()=>Math.random()-.5)}
+
+function simonStart(){
+  document.getElementById('simon-start-btn').textContent='▶ Siguiente';
+  simonPlayed++;
+  if(simonPlayed>simonTotal){simonEnd();return;}
+  simonActive=true;
+  const pool=shuffle(SIMON_POOL);
+  simonCurrent=pool[0];
+  const opts=shuffle(pool.slice(0,6));
+  if(!opts.includes(simonCurrent)) opts[0]=simonCurrent;
+  const shuffled=shuffle(opts);
+
+  document.getElementById('simon-word').textContent=simonCurrent.en.charAt(0).toUpperCase()+simonCurrent.en.slice(1);
+  document.getElementById('simon-es').textContent='Traducción: '+simonCurrent.es+' · Ronda '+simonPlayed+' de '+simonTotal;
+  spk(simonCurrent.en);
+
+  const body=document.getElementById('simon-body');
+  body.innerHTML='';
+  shuffled.forEach(item=>{
+    const b=document.createElement('button');
+    b.className='simon-btn';
+    b.innerHTML=`<div style="font-size:1.8rem">${item.em}</div><div>${item.en.charAt(0).toUpperCase()+item.en.slice(1)}</div><div style="font-size:.75rem;opacity:.6">${item.es}</div>`;
+    b.onclick=()=>{
+      if(!simonActive) return;
+      simonActive=false;
+      if(item.en===simonCurrent.en){
+        b.classList.add('correct'); simonPoints++;
+        document.getElementById('simon-score').textContent='⭐ Puntos: '+simonPoints;
+        spk('Correct! Great job!');
+      } else {
+        b.classList.add('wrong');
+        // highlight correct
+        body.querySelectorAll('.simon-btn').forEach(btn=>{
+          if(btn.textContent.toLowerCase().includes(simonCurrent.en)) btn.classList.add('highlight');
+        });
+      }
+    };
+    body.appendChild(b);
+  });
+}
+function simonEnd(){
+  const el=document.getElementById('simon-final');
+  el.classList.add('show');
+  const pct=simonPoints/simonTotal;
+  el.className='score-box show '+(pct>=.6?'great':'ok');
+  el.innerHTML=`<div class="score-lbl">¡Fin del juego! Tu puntaje:</div><div class="score-big">${simonPoints}/${simonTotal}</div><div class="score-lbl">${pct===1?'🏆 ¡PERFECTO!':pct>=.7?'🌟 ¡Muy bien!':'💪 ¡Sigue practicando!'}</div>`;
+  document.getElementById('simon-start-btn').textContent='▶ Empezar';
+}
+function simonReset(){
+  simonIdx=0; simonPoints=0; simonPlayed=0; simonActive=false; simonCurrent=null;
+  document.getElementById('simon-score').textContent='⭐ Puntos: 0';
+  document.getElementById('simon-word').textContent='¡Presiona "Empezar"!';
+  document.getElementById('simon-es').textContent='👆 Haz clic para escuchar';
+  document.getElementById('simon-body').innerHTML='';
+  document.getElementById('simon-final').classList.remove('show');
+  document.getElementById('simon-start-btn').textContent='▶ ¡Empezar!';
+}
+
+// ═══════════════════════════════════════════
+// JUEGO 2: MEMORIA
+// ═══════════════════════════════════════════
+let memBuilt=false, memFlipped=[], memMatched=0, memLocked=false;
+const MEM_POOL_BASE = VOCAB.slice(0,8);
+
+function memInit(){
+  memBuilt=true; memFlipped=[]; memMatched=0; memLocked=false;
+  document.getElementById('mem-score').textContent='⭐ Parejas: 0 / 8';
+  document.getElementById('mem-final').classList.remove('show');
+
+  const pairs=[];
+  MEM_POOL_BASE.forEach(v=>{
+    pairs.push({type:'word',en:v.en,es:v.es,em:v.em,id:v.en});
+    pairs.push({type:'emoji',en:v.en,es:v.es,em:v.em,id:v.en});
+  });
+  const shuffled=shuffle(pairs);
+  const grid=document.getElementById('memGrid'); grid.innerHTML='';
+  shuffled.forEach((card,i)=>{
+    const el=document.createElement('div'); el.className='mem-card'; el.dataset.idx=i; el.dataset.id=card.id;
+    const face=document.createElement('div'); face.className='mem-face'; face.textContent='❓';
+    const back=document.createElement('div'); back.className='mem-back';
+    if(card.type==='word'){
+      back.innerHTML=`<div class="mem-en">${card.en.charAt(0).toUpperCase()+card.en.slice(1)}</div><div class="mem-es">${card.es}</div>`;
+    } else {
+      back.innerHTML=`<div style="font-size:2rem">${card.em}</div><div class="mem-es">${card.es}</div>`;
+    }
+    el.appendChild(face); el.appendChild(back);
+    el.onclick=()=>memFlip(el,card);
+    grid.appendChild(el);
+  });
+}
+
+function memFlip(el,card){
+  if(memLocked||el.classList.contains('flipped')||el.classList.contains('matched')) return;
+  el.classList.add('flipped'); spk(card.en);
+  memFlipped.push({el,card});
+  if(memFlipped.length===2){
+    memLocked=true;
+    setTimeout(()=>{
+      const [a,b]=memFlipped;
+      if(a.card.id===b.card.id&&a.card.type!==b.card.type){
+        a.el.classList.add('matched'); b.el.classList.add('matched');
+        memMatched++;
+        document.getElementById('mem-score').textContent='⭐ Parejas: '+memMatched+' / 8';
+        if(memMatched===8){
+          const el2=document.getElementById('mem-final');
+          el2.classList.add('show','great');
+          el2.innerHTML=`<div class="score-lbl">🏆 ¡Encontraste todas las parejas!</div><div class="score-big">8/8</div><div class="score-lbl">¡Eres un/a campeón/a de la memoria! 🧠</div>`;
+        }
+      } else {
+        a.el.classList.remove('flipped'); b.el.classList.remove('flipped');
+      }
+      memFlipped=[]; memLocked=false;
+    },900);
+  }
+}
+
+// ═══════════════════════════════════════════
+// JUEGO 3: COMPLETA LA ORACIÓN
+// ═══════════════════════════════════════════
+let fillBuilt=false, fillCorrect=0;
+const FILL_DATA=[
+  {pre:'I can see with my',blank:'',post:'.',answer:'eyes',opts:['eyes','nose','ear'],es:'Puedo ver con mis ___.'},
+  {pre:'I use my',blank:'',post:'to smell flowers.',answer:'nose',opts:['nose','mouth','hand'],es:'Uso mi ___ para oler flores.'},
+  {pre:'I kick the ball with my',blank:'',post:'.',answer:'foot',opts:['foot','arm','knee'],es:'Pateo el balón con mi ___.'},
+  {pre:'I write with my',blank:'',post:'.',answer:'hand',opts:['hand','leg','ear'],es:'Escribo con mi ___.'},
+  {pre:'I eat with my',blank:'',post:'.',answer:'mouth',opts:['mouth','eyes','back'],es:'Como con mi ___.'},
+  {pre:'I hear music with my',blank:'',post:'.',answer:'ear',opts:['ear','nose','foot'],es:'Escucho música con mi ___.'},
+  {pre:'My',blank:'',post:'helps me walk and run.',answer:'leg',opts:['leg','arm','neck'],es:'Mi ___ me ayuda a caminar y correr.'},
+];
+
+function fillInit(){
+  fillBuilt=true; fillCorrect=0;
+  const list=document.getElementById('fillList'); list.innerHTML='';
+  FILL_DATA.forEach((d,i)=>{
+    const div=document.createElement('div'); div.className='sent-item'; div.id='fill-'+i;
+    div.innerHTML=`
+      <div class="sent-text">${d.pre} <span class="fill-blank" id="fb-${i}">___</span> ${d.post}</div>
+      <div class="sent-es">💭 En español: ${d.es}</div>
+      <div class="fill-opts" id="fo-${i}"></div>
+      <div class="fill-fb" id="ff-${i}"></div>`;
+    list.appendChild(div);
+    const opts=shuffle(d.opts);
+    opts.forEach(o=>{
+      const btn=document.createElement('button');
+      btn.className='fill-opt';
+      btn.textContent=o.charAt(0).toUpperCase()+o.slice(1);
+      btn.onclick=()=>fillAnswer(i,o,d.answer,btn);
+      document.getElementById('fo-'+i).appendChild(btn);
+    });
+  });
+}
+
+function fillAnswer(i,val,correct,btn){
+  const item=document.getElementById('fill-'+i);
+  if(item.classList.contains('correct')||item.classList.contains('incorrect')) return;
+  document.querySelectorAll('#fo-'+i+' .fill-opt').forEach(b=>b.disabled=true);
+  document.getElementById('fb-'+i).textContent=val.charAt(0).toUpperCase()+val.slice(1);
+  if(val===correct){
+    item.classList.add('correct'); btn.classList.add('correct');
+    document.getElementById('ff-'+i).textContent='✅ ¡Correcto! '+val.charAt(0).toUpperCase()+val.slice(1);
+    fillCorrect++;
+    document.getElementById('fill-score').textContent='⭐ Correctas: '+fillCorrect+' / 7';
+    spk('Correct!');
+  } else {
+    item.classList.add('incorrect'); btn.classList.add('wrong');
+    document.getElementById('ff-'+i).textContent='❌ La respuesta correcta era: '+correct.charAt(0).toUpperCase()+correct.slice(1);
+    document.querySelectorAll('#fo-'+i+' .fill-opt').forEach(b=>{
+      if(b.textContent.toLowerCase()===correct) b.classList.add('correct');
+    });
+  }
+  if(fillCorrect===7||document.querySelectorAll('.sent-item.correct,.sent-item.incorrect').length===7){
+    const el=document.getElementById('fill-final');
+    el.classList.add('show',fillCorrect>=5?'great':'ok');
+    el.innerHTML=`<div class="score-lbl">¡Juego terminado! Tu puntaje:</div><div class="score-big">${fillCorrect}/7</div><div class="score-lbl">${fillCorrect===7?'🏆 ¡PERFECTO!':fillCorrect>=5?'🌟 ¡Muy bien!':'💪 ¡Sigue practicando!'}</div>`;
+  }
+}
+
+// ═══════════════════════════════════════════
+// JUEGO 4: ORDENA LAS LETRAS
+// ═══════════════════════════════════════════
+let scrBuilt=false, scrCorrect=0;
+const SCR_DATA=[
+  {en:'HEAD',es:'Cabeza',em:'👤'},
+  {en:'NOSE',es:'Nariz',em:'👃'},
+  {en:'HAND',es:'Mano',em:'✋'},
+  {en:'FOOT',es:'Pie',em:'🦶'},
+  {en:'KNEE',es:'Rodilla',em:'🦿'},
+  {en:'MOUTH',es:'Boca',em:'👄'},
+];
+
+function scrInit(){
+  scrBuilt=true; scrCorrect=0;
+  const list=document.getElementById('scrList'); list.innerHTML='';
+  SCR_DATA.forEach((d,i)=>{
+    const letters=shuffle(d.en.split(''));
+    const div=document.createElement('div'); div.className='scr-item'; div.id='scr-'+i;
+    div.innerHTML=`
+      <span class="scr-emoji">${d.em}</span>
+      <div class="scr-hint">💭 Pista en español: <strong>${d.es}</strong></div>
+      <div class="scr-answer" id="sa-${i}"></div>
+      <div class="scr-letters" id="sl-${i}"></div>
+      <div class="scr-controls">
+        <button class="btn-orange" onclick="scrCheck(${i},'${d.en}')">✅ Verificar</button>
+        <button class="btn-sec" onclick="scrReset(${i},'${d.en}')">🔄 Borrar</button>
+      </div>
+      <div id="scr-fb-${i}" style="text-align:center;font-family:'Fredoka One',cursive;font-size:.95rem;margin-top:8px"></div>`;
+    list.appendChild(div);
+    letters.forEach((l,j)=>{
+      const t=document.createElement('div'); t.className='scr-tile'; t.textContent=l;
+      t.dataset.idx=j; t.dataset.letter=l;
+      t.onclick=()=>scrPlace(i,t,l);
+      document.getElementById('sl-'+i).appendChild(t);
+    });
+  });
+}
+
+function scrPlace(i,tile,letter){
+  if(tile.classList.contains('used')) return;
+  tile.classList.add('used');
+  const ans=document.getElementById('sa-'+i);
+  const p=document.createElement('div'); p.className='scr-placed'; p.textContent=letter;
+  p.dataset.tileIdx=tile.dataset.idx;
+  p.onclick=()=>{
+    p.remove(); tile.classList.remove('used');
+  };
+  ans.appendChild(p);
+}
+
+function scrCheck(i,answer){
+  const ans=document.getElementById('sa-'+i);
+  const formed=Array.from(ans.querySelectorAll('.scr-placed')).map(p=>p.textContent).join('');
+  const item=document.getElementById('scr-'+i);
+  const fb=document.getElementById('scr-fb-'+i);
+  if(formed===answer){
+    item.classList.add('correct');
+    fb.innerHTML='✅ ¡Correcto! '+answer.charAt(0)+answer.slice(1).toLowerCase()+' = '+SCR_DATA[i].es+' '+SCR_DATA[i].em;
+    fb.style.color='var(--green)';
+    scrCorrect++;
+    document.getElementById('scr-score').textContent='⭐ Resueltas: '+scrCorrect+' / 6';
+    spk(answer.toLowerCase());
+    item.querySelectorAll('.scr-tile,.scr-placed').forEach(e=>e.style.pointerEvents='none');
+    if(scrCorrect===6){
+      const el=document.getElementById('scr-final');
+      el.classList.add('show','great');
+      el.innerHTML=`<div class="score-lbl">¡Completaste el revoltijo!</div><div class="score-big">6/6</div><div class="score-lbl">🏆 ¡Eres un/a maestro/a del inglés!</div>`;
+    }
+  } else {
+    fb.innerHTML='❌ Hmm, no es correcto. ¡Sigue intentando! Pista: '+answer.length+' letras';
+    fb.style.color='var(--red)';
+    setTimeout(()=>fb.textContent='',1800);
+  }
+}
+
+function scrReset(i){
+  const ans=document.getElementById('sa-'+i); ans.innerHTML='';
+  document.querySelectorAll('#sl-'+i+' .scr-tile').forEach(t=>t.classList.remove('used'));
+}
+
+// ═══════════════════════════════════════════
+// JUEGO 5: QUIZ RÁPIDO
+// ═══════════════════════════════════════════
+let quizIdx=0, quizPoints=0, quizActive=false;
+const QUIZ_Q=[
+  {em:'👃',q:'¿Cómo se dice "nariz" en inglés?',a:'nose',opts:['nose','mouth','ear','eye']},
+  {em:'💪',q:'¿Cómo se dice "brazo" en inglés?',a:'arm',opts:['arm','leg','back','neck']},
+  {em:'👄',q:'¿Cómo se dice "boca" en inglés?',a:'mouth',opts:['mouth','nose','teeth','head']},
+  {em:'🦵',q:'¿Cómo se dice "pierna" en inglés?',a:'leg',opts:['leg','arm','foot','knee']},
+  {em:'✋',q:'¿Cómo se dice "mano" en inglés?',a:'hand',opts:['hand','foot','finger','toe']},
+  {em:'👂',q:'¿Cómo se dice "oreja" en inglés?',a:'ear',opts:['ear','eye','nose','teeth']},
+  {em:'🦶',q:'¿Cómo se dice "pie" en inglés?',a:'foot',opts:['foot','leg','knee','toe']},
+  {em:'🦷',q:'¿Cómo se dice "dientes" en inglés?',a:'teeth',opts:['teeth','mouth','nose','head']},
+  {em:'🤷',q:'¿Cómo se dice "hombro" en inglés?',a:'shoulder',opts:['shoulder','neck','elbow','back']},
+  {em:'👤',q:'¿Cómo se dice "cabeza" en inglés?',a:'head',opts:['head','hair','eye','neck']},
+];
+
+function quizStart(){
+  quizIdx=0; quizPoints=0; quizActive=true;
+  document.getElementById('quiz-score').textContent='⭐ Puntos: 0';
+  document.getElementById('quiz-final').classList.remove('show');
+  quizRender();
+}
+
+function quizRender(){
+  if(quizIdx>=QUIZ_Q.length){quizEnd();return;}
+  const q=QUIZ_Q[quizIdx];
+  const pct=((quizIdx)/QUIZ_Q.length)*100;
+  document.getElementById('quizWrap').innerHTML=`
+    <div class="quiz-counter">Pregunta ${quizIdx+1} de ${QUIZ_Q.length}</div>
+    <div class="quiz-progress"><div class="quiz-prog-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-question">
+      <div class="quiz-q-em">${q.em}</div>
+      <div class="quiz-q-text">${q.q}</div>
+    </div>
+    <div class="quiz-opts" id="qopts"></div>`;
+  const opts=document.getElementById('qopts');
+  shuffle(q.opts).forEach(o=>{
+    const b=document.createElement('button'); b.className='quiz-opt';
+    b.textContent=o.charAt(0).toUpperCase()+o.slice(1);
+    b.onclick=()=>{
+      if(!quizActive) return;
+      quizActive=false;
+      document.querySelectorAll('.quiz-opt').forEach(x=>x.disabled=true);
+      if(o===q.a){
+        b.classList.add('correct'); quizPoints++;
+        document.getElementById('quiz-score').textContent='⭐ Puntos: '+quizPoints;
+        spk(q.a);
+      } else {
+        b.classList.add('wrong');
+        document.querySelectorAll('.quiz-opt').forEach(x=>{if(x.textContent.toLowerCase()===q.a) x.classList.add('correct');});
+      }
+      setTimeout(()=>{quizIdx++;quizActive=true;quizRender();},1100);
+    };
+    opts.appendChild(b);
+  });
+}
+
+function quizEnd(){
+  const pct=quizPoints/QUIZ_Q.length;
+  document.getElementById('quizWrap').innerHTML=`<div style="text-align:center;padding:20px;font-family:'Fredoka One',cursive;color:var(--blue);font-size:1.4rem">¡Quiz terminado! 🎉<br>Lograste ${quizPoints}/${QUIZ_Q.length} puntos</div>`;
+  const el=document.getElementById('quiz-final');
+  el.classList.add('show',pct>=.6?'great':'ok');
+  el.innerHTML=`<div class="score-lbl">¡Resultado final!</div><div class="score-big">${quizPoints}/${QUIZ_Q.length}</div><div class="score-lbl">${pct===1?'🏆 ¡PERFECTO! ¡Genio del inglés!':pct>=.7?'🌟 ¡Excelente! ¡Muy bien!':pct>=.5?'👍 ¡Bien! ¡Sigue practicando!':'💪 ¡Practica más y lo lograrás!'}</div>`;
+  const replayBtn=document.createElement('button');
+  replayBtn.className='btn-green'; replayBtn.style.cssText='margin-top:12px';
+  replayBtn.textContent='🔄 Jugar otra vez'; replayBtn.onclick=()=>quizStart();
+  document.getElementById('quiz-final').appendChild(document.createElement('br'));
+  document.getElementById('quiz-final').appendChild(replayBtn);
+}
+
+// ═══════════════════════════════════════════
+// JUEGO 6: ESCUCHA Y SEÑALA
+// ═══════════════════════════════════════════
+let lpIdx=0, lpPoints=0, lpActive=false;
+const LP_DATA=shuffle([...VOCAB]).slice(0,10);
+
+function listenStart(){
+  lpIdx=0; lpPoints=0; lpActive=true;
+  document.getElementById('lp-score').textContent='⭐ Puntos: 0';
+  document.getElementById('lp-final').classList.remove('show');
+  lpRender();
+}
+
+function lpRender(){
+  if(lpIdx>=LP_DATA.length){lpEnd();return;}
+  const current=LP_DATA[lpIdx];
+  const pool=shuffle(VOCAB.filter(v=>v.en!==current.en)).slice(0,5).concat(current);
+  const opts=shuffle(pool);
+  const game=document.getElementById('listenGame');
+  game.innerHTML=`
+    <div style="text-align:center;margin-bottom:6px;font-weight:800;color:#888">Ronda ${lpIdx+1} de ${LP_DATA.length}</div>
+    <div class="listen-word-box" onclick="spk('${current.en}')">
+      <div style="font-size:2rem;margin-bottom:6px">🔊</div>
+      <div class="lwb-word">${current.en.charAt(0).toUpperCase()+current.en.slice(1)}</div>
+      <div class="lwb-hint">Haz clic para escuchar · ¿Cuál es la imagen correcta?</div>
+    </div>
+    <div class="listen-body-grid" id="lpOpts"></div>`;
+  spk(current.en);
+  setTimeout(()=>{
+    const gr=document.getElementById('lpOpts');
+    if(!gr) return;
+    opts.forEach(o=>{
+      const b=document.createElement('div'); b.className='lpbtn';
+      b.innerHTML=`<div class="lp-em">${o.em}</div><div class="lp-en">${o.en.charAt(0).toUpperCase()+o.en.slice(1)}</div>`;
+      b.onclick=()=>{
+        if(!lpActive) return; lpActive=false;
+        document.querySelectorAll('.lpbtn').forEach(x=>x.style.pointerEvents='none');
+        if(o.en===current.en){
+          b.classList.add('correct'); lpPoints++;
+          document.getElementById('lp-score').textContent='⭐ Puntos: '+lpPoints;
+          spk('Correct!');
+        } else {
+          b.classList.add('wrong');
+          document.querySelectorAll('.lpbtn').forEach(x=>{if(x.querySelector('.lp-en').textContent.toLowerCase()===current.en) x.classList.add('correct');});
+        }
+        setTimeout(()=>{lpIdx++;lpActive=true;lpRender();},1200);
+      };
+      gr.appendChild(b);
+    });
+  },100);
+}
+
+function lpEnd(){
+  const pct=lpPoints/LP_DATA.length;
+  document.getElementById('listenGame').innerHTML=`<div style="text-align:center;padding:20px;font-family:'Fredoka One',cursive;color:var(--pink);font-size:1.4rem">¡Terminaste! 🎉<br>Acertaste ${lpPoints} de ${LP_DATA.length}</div>`;
+  const el=document.getElementById('lp-final');
+  el.classList.add('show',pct>=.6?'great':'ok');
+  el.innerHTML=`<div class="score-lbl">¡Tu resultado final!</div><div class="score-big">${lpPoints}/${LP_DATA.length}</div><div class="score-lbl">${pct===1?'🏆 ¡PERFECTO! ¡Súper oído!':pct>=.7?'🌟 ¡Muy bien! ¡Excelente oído!':pct>=.5?'👍 ¡Bien! Un poco más de práctica':'💪 ¡Escucha más y lo lograrás!'}</div>`;
+  const rb=document.createElement('button');
+  rb.className='btn-green'; rb.style.marginTop='12px';
+  rb.textContent='🔄 Jugar otra vez'; rb.onclick=()=>{const nd=shuffle([...VOCAB]).slice(0,10);LP_DATA.splice(0,LP_DATA.length,...nd);listenStart();};
+  el.appendChild(document.createElement('br')); el.appendChild(rb);
+}
+
+// ═══════════════════════════════════════════
+// VOCAB REVIEW (FINAL)
+// ═══════════════════════════════════════════
+function vocabReviewInit(){
+  const c=document.getElementById('vocabReview'); c.innerHTML='';
+  VOCAB.forEach(v=>{
+    const d=document.createElement('div');
+    d.style.cssText='background:linear-gradient(135deg,#F5F0FF,#EFF8FF);border-radius:12px;padding:10px;text-align:center;cursor:pointer;border:2px solid #E0D5FF';
+    d.innerHTML=`<div style="font-size:1.6rem">${v.em}</div><div style="font-family:'Fredoka One',cursive;color:var(--purple);font-size:.88rem">${v.en.charAt(0).toUpperCase()+v.en.slice(1)}</div><div style="font-size:.72rem;color:#888;font-weight:700">${v.es}</div>`;
+    d.onclick=()=>spk(v.en);
+    c.appendChild(d);
+  });
+}
+</script>
+</body>
+</html>
